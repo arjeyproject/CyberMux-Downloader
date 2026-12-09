@@ -70,9 +70,13 @@ jobs:
       - name: Collect Release Artifacts & Generate SHA256SUMS.txt
         run: |
           RELEASE_DIR="${RUNNER_TEMP}/cybermux-release-artifacts"
+          RELEASE_TAG="${GITHUB_REF_NAME}"
           mkdir -p "$RELEASE_DIR"
-          cp app/build/outputs/apk/release/*.apk "$RELEASE_DIR/"
-          cp app/build/outputs/bundle/release/*.aab "$RELEASE_DIR/"
+          cp app/build/outputs/apk/release/app-arm64-v8a-release.apk   "$RELEASE_DIR/CyberMux-${RELEASE_TAG}-arm64-v8a.apk"
+          cp app/build/outputs/apk/release/app-armeabi-v7a-release.apk "$RELEASE_DIR/CyberMux-${RELEASE_TAG}-armeabi-v7a.apk"
+          cp app/build/outputs/apk/release/app-x86_64-release.apk      "$RELEASE_DIR/CyberMux-${RELEASE_TAG}-x86_64.apk"
+          cp app/build/outputs/apk/release/app-universal-release.apk   "$RELEASE_DIR/CyberMux-${RELEASE_TAG}-universal.apk"
+          cp app/build/outputs/bundle/release/app-release.aab          "$RELEASE_DIR/CyberMux-${RELEASE_TAG}.aab"
           (cd "$RELEASE_DIR" && sha256sum *.apk *.aab > SHA256SUMS.txt)
           cat "$RELEASE_DIR/SHA256SUMS.txt"
           echo "RELEASE_DIR=${RELEASE_DIR}" >> "$GITHUB_ENV"
