@@ -127,9 +127,14 @@ jobs:
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
+        # A warm build cache makes compile tasks UP-TO-DATE, so CodeQL's Kotlin
+        # extractor sees no compiled sources and finalize fails ("could not
+        # process any of it"). Force a real compilation every run.
+        with:
+          cache-disabled: true
 
       - name: Build for CodeQL Analysis
-        run: ./gradlew :app:compileDebugKotlin --no-daemon
+        run: ./gradlew :app:compileDebugKotlin --no-daemon --no-build-cache
 
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@v3
