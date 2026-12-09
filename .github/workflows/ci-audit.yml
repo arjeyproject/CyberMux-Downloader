@@ -91,6 +91,9 @@ jobs:
 
       - name: Submit Gradle Dependency Graph
         uses: gradle/actions/dependency-submission@v4
+        # The submission endpoint can transiently fail on freshly created repos;
+        # it is an audit aid, not a build gate.
+        continue-on-error: true
 
       - name: Dependency Review (Pull Requests)
         if: github.event_name == 'pull_request'

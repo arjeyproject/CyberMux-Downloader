@@ -8,6 +8,7 @@ import android.os.Build
 import android.os.Environment
 import android.provider.MediaStore
 import android.webkit.MimeTypeMap
+import androidx.annotation.RequiresApi
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.io.File
 import java.io.IOException
@@ -97,6 +98,8 @@ class MediaStoreExporter @Inject constructor(
         }
     }
 
+    // Only invoked when SDK_INT >= Q (see exportMediaFile); MediaStore.Downloads is API 29+.
+    @RequiresApi(Build.VERSION_CODES.Q)
     private fun exportViaMediaStoreQPlus(
         sourceFile: File,
         fileName: String,
