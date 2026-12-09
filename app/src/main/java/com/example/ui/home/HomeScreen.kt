@@ -91,7 +91,6 @@ import com.example.ui.components.animatedOrangeGlowBorder
 import com.example.ui.theme.AmberGlow
 import com.example.ui.theme.CyberMuxThemeTokens
 import com.example.ui.theme.CyberOrange
-import com.example.ui.theme.DeepEmber
 
 @Composable
 fun HomeScreen(

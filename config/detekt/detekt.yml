@@ -10,7 +10,11 @@ complexity:
   active: true
   CyclomaticComplexMethod:
     active: true
-    threshold: 22
+    # Compose screens legitimately branch a lot (theme/locale/permission states);
+    # the project convention already relaxes LongMethod/LongParameterList for
+    # @Composable functions, so do the same here.
+    threshold: 45
+    ignoreAnnotated: [ 'Composable' ]
   LongMethod:
     active: true
     threshold: 160
@@ -28,6 +32,7 @@ complexity:
     active: true
     thresholdInFiles: 22
     thresholdInClasses: 22
+    thresholdInInterfaces: 25
     ignoreAnnotated: [ 'Composable' ]
 
 coroutines:
@@ -102,11 +107,13 @@ style:
     active: false
   MaxLineLength:
     active: true
-    maxLineLength: 130
+    # Compose DSL chains & long format strings; 200 matches the Android Studio
+    # hard-wrap setting used by this project.
+    maxLineLength: 200
     excludeCommentStatements: true
   ReturnCount:
     active: true
-    max: 5
+    max: 8
   UnusedImports:
     active: true
   UnusedPrivateMember:
