@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <cache-path
+        name="cybermux_temp"
+        path="downloads/" />
+    <files-path
+        name="cybermux_media"
+        path="media/" />
+    <external-path
+        name="external_downloads"
+        path="Download/CyberMux/" />
+    <external-path
+        name="external_movies"
+        path="Movies/CyberMux/" />
+    <external-path
+        name="external_music"
+        path="Music/CyberMux/" />
+</paths>

@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App Identity -->
+    <string name="app_name">CyberMux</string>
+    <string name="app_tagline">موتور دانلود همه‌کاره ۱۰۰۰+ سایت</string>
+
+    <!-- Notification Channels & Live Controls -->
+    <string name="notif_channel_active_name">دانلودهای فعال</string>
+    <string name="notif_channel_active_desc">نمایش پیشرفت لحظه‌ای، سرعت و کنترل دانلودهای در حال اجرا.</string>
+    <string name="notif_channel_completed_name">دانلودهای تکمیل‌شده</string>
+    <string name="notif_channel_completed_desc">اعلان هنگام تکمیل شدن دانلود یا بروز خطا.</string>
+    <string name="notif_preparing_queue">در حال آماده‌سازی صف دانلود…</string>
+    <string name="notif_merging_streams">در حال ادغام تصویر و صدا با FFmpeg…</string>
+    <string name="notif_download_complete">دانلود کامل شد</string>
+    <string name="notif_download_failed">خطا در دانلود</string>
+    <string name="action_pause">توقف</string>
+    <string name="action_resume">ادامه</string>
+    <string name="action_retry">تلاش مجدد</string>
+    <string name="action_cancel">لغو</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">خانه</string>
+    <string name="nav_downloads">دانلودها</string>
+    <string name="nav_settings">تنظیمات</string>
+
+    <!-- First-Launch YouTube Soft-Gate Onboarding -->
+    <string name="onboarding_title_locked">باز کردن قفل CyberMux</string>
+    <string name="onboarding_title_verifying">در حال تأیید عضویت…</string>
+    <string name="onboarding_title_unlocked">قفل با موفقیت باز شد!</string>
+    <string name="onboarding_desc_locked">برای فعال‌سازی رایگان و نامحدود دانلود ویدیو 4K و صدای بی‌اتلاف، در کانال رسمی یوتیوب CyberMux عضو شوید.</string>
+    <string name="onboarding_desc_verifying">در حال بررسی عضویت در کانال رسمی یوتیوب CyberMux…</string>
+    <string name="onboarding_desc_unlocked">به CyberMux خوش آمدید! دانلود پرسرعت از بیش از ۱۰۰۰ سایت فعال شد.</string>
+    <string name="onboarding_cta_subscribe">سابسکرایب و باز کردن قفل</string>
+    <string name="onboarding_returned_early">لطفاً دکمه سابسکرایب را در یوتیوب بزنید و سپس به برنامه برگردید.</string>
+    <string name="onboarding_entering_dashboard">ورود به داشبورد…</string>
+    <string name="onboarding_footer_note">بدون نیاز به ورود حساب گوگل • فقط یک‌بار هنگام نصب</string>
+
+    <!-- Home Downloader -->
+    <string name="home_input_label">لینک ویدیو، ریلز، پلی‌لیست یا صدا را وارد کنید</string>
+    <string name="home_input_placeholder">https://youtube.com/watch?v=... / tiktok / instagram</string>
+    <string name="home_btn_inspect">بررسی و انتخاب کیفیت</string>
+    <string name="home_btn_quick">سریع</string>
+    <string name="home_clipboard_detected">لینک جدید در کلیپ‌بورد شناسایی شد</string>
+    <string name="home_clipboard_empty">کلیپ‌بورد خالی است</string>
+    <string name="home_supported_sites">پلتفرم‌های پشتیبانی‌شده (+۱۰۰۰ سایت)</string>
+    <string name="home_quick_presets">پریست‌های سریع دانلود</string>
+    <string name="home_active_engine">موتور فعال CyberMux</string>
+    <string name="home_incognito_badge">ناشناس</string>
+    <string name="home_invalid_url_error">لطفاً یک لینک معتبر http:// یا https:// وارد کنید</string>
+
+    <!-- Quick Download Bottom Sheet -->
+    <string name="sheet_title">تنظیمات دانلود سریع</string>
+    <string name="sheet_video_presets">کیفیت ویدیو</string>
+    <string name="sheet_container_label">فرمت:</string>
+    <string name="sheet_audio_presets">فقط صدا (Audio)</string>
+    <string name="sheet_custom_streams">انتخاب دستی استریم (%1$d)</string>
+    <string name="sheet_power_options">پردازش FFmpeg، گاوصندوق و آرگومان‌ها</string>
+    <string name="sheet_save_to_vault">ذخیره در گاوصندوق خصوصی (Vault)</string>
+    <string name="sheet_aria2c_boost">شتاب‌دهنده چنداتصالی aria2c</string>
+    <string name="sheet_embed_media_tags">درج کاور و متادیتا (FFmpeg)</string>
+    <string name="sheet_embed_subtitles">درج زیرنویس (فارسی/انگلیسی)</string>
+    <string name="sheet_sponsorblock">حذف بخش‌های تبلیغاتی (SponsorBlock)</string>
+    <string name="sheet_split_chapters">جداسازی فصل‌ها (Split Chapters)</string>
+    <string name="sheet_custom_cli_label">آرگومان‌های سفارشی yt-dlp</string>
+    <string name="sheet_start_download">شروع دانلود</string>
+    <string name="sheet_download_to_vault">دانلود در گاوصندوق خصوصی</string>
+    <string name="sheet_download_selected">دانلود %1$d مورد انتخاب‌شده</string>
+    <string name="sheet_enqueuing">در حال افزودن به صف…</string>
+    <string name="sheet_select_all">همه</string>
+    <string name="sheet_select_none">هیچ‌کدام</string>
+
+    <!-- Extraction Errors -->
+    <string name="error_drm_unsupported">محتوای دارای قفل DRM پشتیبانی نمی‌شود</string>
+    <string name="error_auth_required">نیاز به کوکی یا ورود حساب کاربری برای این لینک</string>
+    <string name="error_metadata_failed">خطا در استخراج اطلاعات لینک</string>
+
+    <!-- Downloads Queue, History & Vault -->
+    <string name="downloads_title">مدیریت دانلودها</string>
+    <string name="downloads_tab_active">فعال</string>
+    <string name="downloads_tab_completed">تکمیل‌شده</string>
+    <string name="downloads_tab_vault">گاوصندوق</string>
+    <string name="downloads_empty_active_title">صف دانلود خالی است</string>
+    <string name="downloads_empty_active_desc">لینک جدیدی را در صفحه اصلی وارد کنید یا از برنامه‌های دیگر اشتراک‌گذاری کنید.</string>
+    <string name="downloads_empty_completed_title">هنوز فایلی دانلود نشده</string>
+    <string name="downloads_empty_completed_desc">فایل‌های دانلودشده اینجا نمایش داده می‌شوند و بلافاصله در گالری شما ذخیره می‌شوند.</string>
+    <string name="downloads_empty_vault_title">گاوصندوق خصوصی خالی است</string>
+    <string name="downloads_empty_vault_desc">برای مخفی ماندن فایل از گالری، هنگام دانلود گزینه «گاوصندوق خصوصی» را فعال کنید.</string>
+    <string name="vault_locked_title">گاوصندوق خصوصی قفل است</string>
+    <string name="vault_locked_desc">برای مشاهده فایل‌های مخفی‌شده، با اثر انگشت یا رمز دستگاه احراز هویت کنید.</string>
+    <string name="vault_unlock_button">باز کردن گاوصندوق</string>
+    <string name="vault_biometric_title">احراز هویت گاوصندوق CyberMux</string>
+    <string name="vault_biometric_subtitle">برای دسترسی به فایل‌های خصوصی تأیید کنید</string>
+    <string name="dialog_file_info_title">مشخصات فایل</string>
+    <string name="dialog_delete_title">حذف دانلود</string>
+    <string name="dialog_delete_file">حذف کامل فایل</string>
+    <string name="dialog_delete_record_only">فقط از لیست</string>
+    <string name="action_close">بستن</string>
+    <string name="action_save">ذخیره</string>
+    <string name="action_edit">ویرایش</string>
+    <string name="action_configure">تنظیم</string>
+
+    <!-- Settings & Creator Hub -->
+    <string name="settings_title">تنظیمات و اطلاعات سازنده</string>
+    <string name="settings_section_general">عمومی و ظاهر</string>
+    <string name="settings_section_engine">موتور دانلود (yt-dlp &amp; FFmpeg)</string>
+    <string name="settings_section_privacy">شبکه، پروکسی و حریم خصوصی</string>
+    <string name="settings_language">زبان برنامه</string>
+    <string name="settings_theme_mode">حالت نمایش (تم)</string>
+    <string name="theme_amoled">AMOLED مشکی</string>
+    <string name="theme_dark">تاریک</string>
+    <string name="theme_light">روشن</string>
+    <string name="theme_system">سیستم</string>
+    <string name="settings_download_dir">پوشه ذخیره دانلودها</string>
+    <string name="settings_clipboard_detect">تشخیص هوشمند کلیپ‌بورد</string>
+    <string name="settings_ytdlp_channel">کانال بروزرسانی yt-dlp</string>
+    <string name="settings_ytdlp_update_now">بروزرسانی</string>
+    <string name="settings_ytdlp_auto_update">بروزرسانی خودکار yt-dlp</string>
+    <string name="settings_aria2c_title">شتاب‌دهنده چنداتصالی aria2c</string>
+    <string name="settings_concurrent_limit">حداکثر دانلود همزمان</string>
+    <string name="settings_default_container">فرمت پیش‌فرض ویدیو</string>
+    <string name="settings_custom_cli">قالب آرگومان سفارشی yt-dlp</string>
+    <string name="settings_proxy_title">پروکسی HTTP / SOCKS5</string>
+    <string name="settings_cookies_title">مدیریت کوکی‌ها (WebView)</string>
+    <string name="settings_cookies_saved">کوکی‌های رمزنگاری‌شده فعال هستند</string>
+    <string name="settings_cookies_empty">برای لینک‌های دارای محدودیت سنی یا خصوصی</string>
+    <string name="settings_incognito_title">حالت ناشناس (Incognito)</string>
+    <string name="settings_incognito_desc">ذخیره فایل بدون ثبت در تاریخچه برنامه</string>
+    <string name="settings_nsfw_blur_title">تار کردن خودکار کاورها (Blur Mask)</string>
+    <string name="settings_nsfw_blur_desc">مخفی‌سازی پیش‌نمایش تصاویر حساس تا زمان لمس</string>
+    <string name="settings_biometric_vault_title">قفل بیومتریک گاوصندوق (Vault)</string>
+    <string name="settings_biometric_vault_desc">نیاز به اثر انگشت یا پین برای باز کردن تب گاوصندوق</string>
+    <string name="creator_hub_title">کانال‌های رسمی CyberMux</string>
+    <string name="creator_check_updates">بررسی بروزرسانی برنامه (GitHub)</string>
+    <string name="cookie_dialog_title">استخراج امن کوکی</string>
+    <string name="cookie_dialog_save">ذخیره رمزنگاری‌شده کوکی‌ها</string>
+</resources>

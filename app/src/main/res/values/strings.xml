@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App Identity -->
+    <string name="app_name">CyberMux</string>
+    <string name="app_tagline">Universal 1,000+ Site Engine</string>
+
+    <!-- Notification Channels & Live Controls -->
+    <string name="notif_channel_active_name">Active Downloads</string>
+    <string name="notif_channel_active_desc">Live progress, speed, and controls for active media downloads.</string>
+    <string name="notif_channel_completed_name">Completed Downloads</string>
+    <string name="notif_channel_completed_desc">Alerts when downloads finish or encounter an error.</string>
+    <string name="notif_preparing_queue">Preparing download queue…</string>
+    <string name="notif_merging_streams">Merging streams with FFmpeg…</string>
+    <string name="notif_download_complete">Download Complete</string>
+    <string name="notif_download_failed">Download Failed</string>
+    <string name="action_pause">Pause</string>
+    <string name="action_resume">Resume</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_cancel">Cancel</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_downloads">Downloads</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- First-Launch YouTube Soft-Gate Onboarding -->
+    <string name="onboarding_title_locked">Unlock Unlimited Downloads</string>
+    <string name="onboarding_title_verifying">Verifying Subscription…</string>
+    <string name="onboarding_title_unlocked">Access Unlocked!</string>
+    <string name="onboarding_desc_locked">Join the official CyberMux YouTube channel to unlock unlimited 4K video and lossless audio downloads for free.</string>
+    <string name="onboarding_desc_verifying">Syncing with the official CyberMux YouTube community…</string>
+    <string name="onboarding_desc_unlocked">Welcome to CyberMux! High-speed downloads from 1,000+ sites are ready.</string>
+    <string name="onboarding_cta_subscribe">Subscribe &amp; Unlock</string>
+    <string name="onboarding_returned_early">Tap Subscribe on YouTube, then return here to unlock.</string>
+    <string name="onboarding_entering_dashboard">Entering Dashboard…</string>
+    <string name="onboarding_footer_note">No Google Sign-In required • One-time community unlock</string>
+
+    <!-- Home Downloader -->
+    <string name="home_input_label">Paste any video, reel, playlist, or audio link</string>
+    <string name="home_input_placeholder">https://youtube.com/watch?v=... / tiktok / instagram</string>
+    <string name="home_btn_inspect">Inspect &amp; Format</string>
+    <string name="home_btn_quick">Quick</string>
+    <string name="home_clipboard_detected">Link Detected in Clipboard</string>
+    <string name="home_clipboard_empty">Clipboard is empty</string>
+    <string name="home_supported_sites">Supported Extractors (1,000+ Sites)</string>
+    <string name="home_quick_presets">Quick Download Presets</string>
+    <string name="home_active_engine">Active Engine Pipeline</string>
+    <string name="home_incognito_badge">Incognito</string>
+    <string name="home_invalid_url_error">Please enter a valid http:// or https:// media link</string>
+
+    <!-- Quick Download Bottom Sheet -->
+    <string name="sheet_title">Quick Download</string>
+    <string name="sheet_video_presets">Video Presets</string>
+    <string name="sheet_container_label">Container:</string>
+    <string name="sheet_audio_presets">Audio Only</string>
+    <string name="sheet_custom_streams">Custom Stream Selector (%1$d)</string>
+    <string name="sheet_power_options">FFmpeg, Vault &amp; Power Options</string>
+    <string name="sheet_save_to_vault">Save to Private Vault</string>
+    <string name="sheet_aria2c_boost">aria2c Multi-Connection Boost</string>
+    <string name="sheet_embed_media_tags">Embed Thumbnail &amp; Metadata</string>
+    <string name="sheet_embed_subtitles">Embed Subtitles (EN/FA)</string>
+    <string name="sheet_sponsorblock">Remove Sponsors (SponsorBlock)</string>
+    <string name="sheet_split_chapters">Split Chapters</string>
+    <string name="sheet_custom_cli_label">Custom yt-dlp CLI Args</string>
+    <string name="sheet_start_download">Start Download</string>
+    <string name="sheet_download_to_vault">Download to Private Vault</string>
+    <string name="sheet_download_selected">Download %1$d Selected Items</string>
+    <string name="sheet_enqueuing">Adding to Queue…</string>
+    <string name="sheet_select_all">All</string>
+    <string name="sheet_select_none">None</string>
+
+    <!-- Extraction Errors -->
+    <string name="error_drm_unsupported">DRM-protected streams are not supported</string>
+    <string name="error_auth_required">Login or cookies required for this link</string>
+    <string name="error_metadata_failed">Metadata fetch failed</string>
+
+    <!-- Downloads Queue, History & Vault -->
+    <string name="downloads_title">Downloads</string>
+    <string name="downloads_tab_active">Active</string>
+    <string name="downloads_tab_completed">Completed</string>
+    <string name="downloads_tab_vault">Vault</string>
+    <string name="downloads_empty_active_title">No Active Downloads</string>
+    <string name="downloads_empty_active_desc">Paste a URL on the Home tab or share from any app to start downloading.</string>
+    <string name="downloads_empty_completed_title">No Completed Files Yet</string>
+    <string name="downloads_empty_completed_desc">Completed videos and audio appear here and sync automatically with your Gallery.</string>
+    <string name="downloads_empty_vault_title">Private Vault Is Empty</string>
+    <string name="downloads_empty_vault_desc">Enable Save to Private Vault in the Quick Download sheet to keep media hidden from Gallery.</string>
+    <string name="vault_locked_title">Private Vault Locked</string>
+    <string name="vault_locked_desc">Authenticate with biometrics or device PIN to access your private downloaded media.</string>
+    <string name="vault_unlock_button">Unlock Vault</string>
+    <string name="vault_biometric_title">Unlock CyberMux Vault</string>
+    <string name="vault_biometric_subtitle">Verify your identity to view private media</string>
+    <string name="dialog_file_info_title">File Information</string>
+    <string name="dialog_delete_title">Delete Download</string>
+    <string name="dialog_delete_file">Delete File</string>
+    <string name="dialog_delete_record_only">Record Only</string>
+    <string name="action_close">Close</string>
+    <string name="action_save">Save</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_configure">Configure</string>
+
+    <!-- Settings & Creator Hub -->
+    <string name="settings_title">Settings &amp; Creator Hub</string>
+    <string name="settings_section_general">General &amp; Appearance</string>
+    <string name="settings_section_engine">Download Engine (yt-dlp &amp; FFmpeg)</string>
+    <string name="settings_section_privacy">Network, Proxy &amp; Privacy</string>
+    <string name="settings_language">App Language</string>
+    <string name="settings_theme_mode">Theme Mode</string>
+    <string name="theme_amoled">AMOLED Night</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_system">System</string>
+    <string name="settings_download_dir">Default Download Directory</string>
+    <string name="settings_clipboard_detect">Smart Clipboard Detector</string>
+    <string name="settings_ytdlp_channel">yt-dlp Update Channel</string>
+    <string name="settings_ytdlp_update_now">Update</string>
+    <string name="settings_ytdlp_auto_update">Auto-Update yt-dlp</string>
+    <string name="settings_aria2c_title">aria2c Multi-Connection Accelerator</string>
+    <string name="settings_concurrent_limit">Concurrent Downloads Limit</string>
+    <string name="settings_default_container">Default Video Container</string>
+    <string name="settings_custom_cli">Power-User Custom CLI Args</string>
+    <string name="settings_proxy_title">HTTP / SOCKS5 Proxy</string>
+    <string name="settings_cookies_title">Cookie &amp; Auth WebView Manager</string>
+    <string name="settings_cookies_saved">Encrypted session cookies saved</string>
+    <string name="settings_cookies_empty">Sign in for age-gated or private links</string>
+    <string name="settings_incognito_title">Incognito Mode</string>
+    <string name="settings_incognito_desc">Disable download history logging</string>
+    <string name="settings_nsfw_blur_title">Sensitive Thumbnail Blur Mask</string>
+    <string name="settings_nsfw_blur_desc">Blur media thumbnails until tapped</string>
+    <string name="settings_biometric_vault_title">Biometric Private Vault Lock</string>
+    <string name="settings_biometric_vault_desc">Require fingerprint or PIN to unlock Vault tab</string>
+    <string name="creator_hub_title">CyberMux Official Hub</string>
+    <string name="creator_check_updates">Check for App Updates</string>
+    <string name="cookie_dialog_title">Secure Cookie Manager</string>
+    <string name="cookie_dialog_save">Save Encrypted Cookies</string>
+</resources>

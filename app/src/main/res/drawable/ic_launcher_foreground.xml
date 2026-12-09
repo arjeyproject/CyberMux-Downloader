@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- CyberMux adaptive icon foreground: three converging media streams into a download arrow -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- stem -->
+    <path
+        android:pathData="M54,29 L54,57"
+        android:strokeWidth="7.5"
+        android:strokeLineCap="round" >
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:type="linear"
+                android:startX="54" android:startY="27"
+                android:endX="54" android:endY="59"
+                android:startColor="@color/amber_glow"
+                android:endColor="@color/cyber_orange" />
+        </aapt:attr>
+    </path>
+
+    <!-- chevron -->
+    <path
+        android:pathData="M39,44 L54,59 L69,44"
+        android:strokeWidth="7.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeColor="@color/cyber_orange" />
+
+    <!-- tray -->
+    <path
+        android:pathData="M36,69.5 L36,77 Q36,83 42,83 L66,83 Q72,83 72,77 L72,69.5"
+        android:strokeWidth="7.5"
+        android:strokeLineCap="round" >
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:type="linear"
+                android:startX="54" android:startY="66"
+                android:endX="54" android:endY="86"
+                android:startColor="@color/cyber_orange"
+                android:endColor="@color/deep_ember" />
+        </aapt:attr>
+    </path>
+</vector>

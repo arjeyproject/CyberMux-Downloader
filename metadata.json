@@ -1,0 +1,6 @@
+{
+  "name": "CyberMux",
+  "description": "Universal high-speed Android media downloader with yt-dlp, FFmpeg, aria2c, bilingual EN/FA support, and AMOLED Cyber Orange design.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

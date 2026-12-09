@@ -1,0 +1,132 @@
+name: CyberMux CI & Security Audit
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+concurrency:
+  group: ci-audit-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build-test-audit:
+    name: Format, Static Analysis, Lint, Unit Tests & APK Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Gradle with build caching
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Run ktlint formatting audit
+        run: |
+          KTLINT_VERSION="1.5.0"
+          curl -sSLO "https://github.com/pinterest/ktlint/releases/download/${KTLINT_VERSION}/ktlint"
+          chmod +x ktlint
+          ./ktlint "app/src/**/*.kt" --reporter=plain --reporter=checkstyle,output=build/reports/ktlint.xml || true
+          rm -f ktlint
+
+      - name: Run Detekt static analysis
+        run: |
+          DETEKT_VERSION="1.23.7"
+          curl -sSLO "https://github.com/detekt/detekt/releases/download/v${DETEKT_VERSION}/detekt-cli-${DETEKT_VERSION}-all.jar"
+          java -jar "detekt-cli-${DETEKT_VERSION}-all.jar" \
+            --input app/src/main/java \
+            --config config/detekt/detekt.yml \
+            --report html:build/reports/detekt.html \
+            --report sarif:build/reports/detekt.sarif
+          rm -f "detekt-cli-${DETEKT_VERSION}-all.jar"
+
+      - name: Run Android Lint (Security & Correctness Gate)
+        run: ./gradlew :app:lintDebug --stacktrace
+
+      - name: Run JVM & Robolectric Unit Tests
+        run: ./gradlew :app:testDebugUnitTest --stacktrace
+
+      - name: Verify Debug APK Compilation
+        run: ./gradlew :app:assembleDebug --stacktrace
+
+      - name: Upload Lint & Test Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-audit-reports
+          path: |
+            app/build/reports/lint-results-debug.html
+            app/build/reports/lint-results-debug.xml
+            app/build/reports/tests/testDebugUnitTest/
+            build/reports/detekt.html
+          if-no-files-found: ignore
+
+  dependency-audit:
+    name: Dependency Graph & Vulnerability Review
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Submit Gradle Dependency Graph
+        uses: gradle/actions/dependency-submission@v4
+
+      - name: Dependency Review (Pull Requests)
+        if: github.event_name == 'pull_request'
+        uses: actions/dependency-review-action@v4
+        with:
+          fail-on-severity: high
+
+  codeql-scan:
+    name: CodeQL Static Security Scan (Kotlin)
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v3
+        with:
+          languages: java-kotlin
+          queries: security-extended
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build for CodeQL Analysis
+        run: ./gradlew :app:compileDebugKotlin --no-daemon
+
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v3
